@@ -88,46 +88,50 @@
      DOM-Referenzen
      ======================================================================== */
 
-  const dom = {
-    board: document.getElementById('board'),
-    keyboard: document.getElementById('keyboard'),
-    toastContainer: document.getElementById('toast-container'),
-    puzzleBadge: document.getElementById('puzzle-badge'),
+  const dom = {};
 
-    tabDaily: document.getElementById('tab-daily'),
-    tabPractice: document.getElementById('tab-practice'),
-    btnNewPractice: document.getElementById('btn-new-practice'),
+  function cacheDom() {
+    Object.assign(dom, {
+      board: document.getElementById('board'),
+      keyboard: document.getElementById('keyboard'),
+      toastContainer: document.getElementById('toast-container'),
+      puzzleBadge: document.getElementById('puzzle-badge'),
 
-    btnHelp: document.getElementById('btn-help'),
-    btnStats: document.getElementById('btn-stats'),
-    btnSettings: document.getElementById('btn-settings'),
+      tabDaily: document.getElementById('tab-daily'),
+      tabPractice: document.getElementById('tab-practice'),
+      btnNewPractice: document.getElementById('btn-new-practice'),
 
-    modalHelp: document.getElementById('modal-help'),
-    modalStats: document.getElementById('modal-stats'),
-    modalSettings: document.getElementById('modal-settings'),
+      btnHelp: document.getElementById('btn-help'),
+      btnStats: document.getElementById('btn-stats'),
+      btnSettings: document.getElementById('btn-settings'),
 
-    statsResultBanner: document.getElementById('stats-result-banner'),
-    statPlayed: document.getElementById('stat-played'),
-    statWinrate: document.getElementById('stat-winrate'),
-    statStreak: document.getElementById('stat-streak'),
-    statMaxStreak: document.getElementById('stat-max-streak'),
-    statsDistribution: document.getElementById('stats-distribution'),
-    countdownTimer: document.getElementById('countdown-timer'),
-    btnShare: document.getElementById('btn-share'),
-    btnStatsPractice: document.getElementById('btn-stats-practice'),
+      modalHelp: document.getElementById('modal-help'),
+      modalStats: document.getElementById('modal-stats'),
+      modalSettings: document.getElementById('modal-settings'),
 
-    toggleDarkMode: document.getElementById('toggle-dark-mode'),
-    toggleHighContrast: document.getElementById('toggle-high-contrast'),
-    toggleHardMode: document.getElementById('toggle-hard-mode'),
-    toggleHaptics: document.getElementById('toggle-haptics'),
-    installSection: document.getElementById('install-section'),
-    btnInstallPwa: document.getElementById('btn-install-pwa'),
-    networkStatus: document.getElementById('network-status'),
+      statsResultBanner: document.getElementById('stats-result-banner'),
+      statPlayed: document.getElementById('stat-played'),
+      statWinrate: document.getElementById('stat-winrate'),
+      statStreak: document.getElementById('stat-streak'),
+      statMaxStreak: document.getElementById('stat-max-streak'),
+      statsDistribution: document.getElementById('stats-distribution'),
+      countdownTimer: document.getElementById('countdown-timer'),
+      btnShare: document.getElementById('btn-share'),
+      btnStatsPractice: document.getElementById('btn-stats-practice'),
 
-    updateBanner: document.getElementById('update-banner'),
-    btnUpdateNow: document.getElementById('btn-update-now'),
-    btnUpdateDismiss: document.getElementById('btn-update-dismiss')
-  };
+      toggleDarkMode: document.getElementById('toggle-dark-mode'),
+      toggleHighContrast: document.getElementById('toggle-high-contrast'),
+      toggleHardMode: document.getElementById('toggle-hard-mode'),
+      toggleHaptics: document.getElementById('toggle-haptics'),
+      installSection: document.getElementById('install-section'),
+      btnInstallPwa: document.getElementById('btn-install-pwa'),
+      networkStatus: document.getElementById('network-status'),
+
+      updateBanner: document.getElementById('update-banner'),
+      btnUpdateNow: document.getElementById('btn-update-now'),
+      btnUpdateDismiss: document.getElementById('btn-update-dismiss')
+    });
+  }
 
   const tileElements = [];
   const rowElements = [];
@@ -393,7 +397,10 @@
           btn.setAttribute('aria-label', key);
         }
 
-        btn.addEventListener('click', () => handleInput(key));
+        btn.addEventListener('click', () => {
+          btn.blur();
+          handleInput(key);
+        });
         rowEl.appendChild(btn);
         keyElements.set(key, btn);
       }
@@ -1000,17 +1007,20 @@
     });
 
     // Modus-Umschalter
-    dom.tabDaily.addEventListener('click', () => {
+    dom.tabDaily.addEventListener('click', (e) => {
+      e.currentTarget.blur();
       if (state.mode !== 'daily') {
         startDailyMode(false);
       }
     });
-    dom.tabPractice.addEventListener('click', () => {
+    dom.tabPractice.addEventListener('click', (e) => {
+      e.currentTarget.blur();
       if (state.mode !== 'practice') {
         startPracticeMode();
       }
     });
-    dom.btnNewPractice.addEventListener('click', () => {
+    dom.btnNewPractice.addEventListener('click', (e) => {
+      e.currentTarget.blur();
       startPracticeMode();
       showToast('Neues Übungswort gestartet', 1400);
     });
@@ -1077,6 +1087,7 @@
   }
 
   function init() {
+    cacheDom();
     loadSettings();
     loadStats();
     buildBoard();
@@ -1087,12 +1098,6 @@
     startDailyMode(false);
     startMidnightClock();
     registerServiceWorker();
-
-    // Beim allerersten Besuch kurz die Spielanleitung zeigen
-    if (!storageGet(STORAGE_KEYS.SEEN_HELP)) {
-      storageSet(STORAGE_KEYS.SEEN_HELP, true);
-      openModal(dom.modalHelp);
-    }
   }
 
   if (document.readyState === 'loading') {

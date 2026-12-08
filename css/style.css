@@ -15,9 +15,9 @@
   --text-on-color: #FFFFFF;
 
   --border-subtle: #263449;
-  --tile-empty-bg: transparent;
-  --tile-empty-border: #334155;
-  --tile-filled-border: #64748B;
+  --tile-empty-bg: rgba(30, 41, 59, 0.45);
+  --tile-empty-border: #475569;
+  --tile-filled-border: #94A3B8;
 
   --color-correct: #10B981;
   --color-present: #F59E0B;
@@ -312,6 +312,11 @@ input:focus-visible {
   background-color: var(--bg-elevated);
 }
 
+.btn--full {
+  width: 100%;
+  margin-top: 14px;
+}
+
 /* Toast-Nachrichten */
 .toast-container {
   position: absolute;
@@ -357,16 +362,32 @@ input:focus-visible {
 
 .board {
   --gap: clamp(5px, 1.4vw, 7px);
-  /* Dynamische Kachelgröße, sodass 6x5 immer ohne Scrollen passt */
-  --tile-size: min(
-    calc((100dvh - 300px) / 6),
-    calc((100vw - 56px) / 5),
-    62px
+  /* Dynamische Kachelgröße mit vh-Fallback und Mindestgröße (nie 0px) */
+  --tile-size: max(
+    38px,
+    min(
+      calc((100vh - 300px) / 6),
+      calc((100vw - 56px) / 5),
+      62px
+    )
   );
   display: grid;
   grid-template-rows: repeat(6, var(--tile-size));
   gap: var(--gap);
   width: calc(var(--tile-size) * 5 + var(--gap) * 4);
+}
+
+@supports (height: 100dvh) {
+  .board {
+    --tile-size: max(
+      38px,
+      min(
+        calc((100dvh - 300px) / 6),
+        calc((100vw - 56px) / 5),
+        62px
+      )
+    );
+  }
 }
 
 .board__row {
@@ -455,7 +476,7 @@ input:focus-visible {
 .key {
   flex: 1 1 0;
   min-width: 0;
-  height: clamp(46px, 6.8dvh, 56px);
+  height: clamp(46px, 6.8vh, 56px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -466,6 +487,12 @@ input:focus-visible {
   font-weight: 700;
   text-transform: uppercase;
   transition: background-color 140ms ease, color 140ms ease, transform 70ms ease;
+}
+
+@supports (height: 100dvh) {
+  .key {
+    height: clamp(46px, 6.8dvh, 56px);
+  }
 }
 
 .key:active {
@@ -532,6 +559,7 @@ input:focus-visible {
   z-index: 1;
   width: 100%;
   max-width: 440px;
+  max-height: calc(100vh - 32px);
   max-height: calc(100dvh - 32px);
   display: flex;
   flex-direction: column;

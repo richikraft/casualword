@@ -654,3 +654,8 @@ const EXTRA_VALID_WORDS = [
 ];
 
 const ALLOWED_WORDS = new Set([...SOLUTIONS, ...EXTRA_VALID_WORDS]);
+
+if (typeof window !== 'undefined') {
+  window.SOLUTIONS = SOLUTIONS;
+  window.ALLOWED_WORDS = ALLOWED_WORDS;
+}

@@ -8,7 +8,7 @@
  * („Neue Version verfügbar – jetzt aktualisieren“) anzeigt.
  */
 
-const CACHE_VERSION = 'v1.0.0';
+const CACHE_VERSION = 'v1.0.1';
 const CACHE_NAME = `wortel-cache-${CACHE_VERSION}`;
 
 const PRECACHE_ASSETS = [
