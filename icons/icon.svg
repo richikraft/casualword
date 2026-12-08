@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#0F172A"/>
+  <rect x="64" y="64" width="172" height="172" rx="28" fill="#334155"/>
+  <rect x="276" y="64" width="172" height="172" rx="28" fill="#F59E0B"/>
+  <rect x="64" y="276" width="172" height="172" rx="28" fill="#F59E0B"/>
+  <rect x="276" y="276" width="172" height="172" rx="28" fill="#10B981"/>
+  <text x="362" y="392" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="96" font-weight="800" fill="#FFFFFF" text-anchor="middle">W</text>
+</svg>
